@@ -1,29 +1,50 @@
-# Welcome to your Lovable project
+# FinWise AI
 
-This project was built with [Lovable](https://lovable.dev).
+FinWise AI helps underserved users understand their financial health, credit score, and investment readiness with transparent AI insights.
 
-## Build with Lovable
+## Features
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- Transparent credit and investment insights.
+- Tailored dashboards for checking financial health.
+- Recommendations for growth and financial literacy.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+### Prerequisites
+
+You need Node.js (or Bun) installed on your system.
+
+### Install Dependencies
+
+Using `bun` (recommended):
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+bun install
+```
+
+Or using `npm`:
+
+```sh
+npm install
+```
+
+### Start Development Server
+
+Using `bun`:
+
+```sh
+bun dev
+```
+
+Or using `npm`:
+
+```sh
 npm run dev
 ```
 
-## Built with
+## Built With
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+- **Framework**: [TanStack Start](https://tanstack.com/router/latest/docs/framework/react/start/overview)
+- **UI & State**: [React](https://react.dev/), [Zustand](https://zustand-demo.pmnd.rs/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Type Checking**: [TypeScript](https://www.typescriptlang.org/)

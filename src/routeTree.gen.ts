@@ -9,54 +9,34 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DemoRouteImport } from './routes/demo'
-import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AppRiskRouteImport } from './routes/_app.risk'
-import { Route as AppProfileRouteImport } from './routes/_app.profile'
-import { Route as AppInvestmentRouteImport } from './routes/_app.investment'
-import { Route as AppImproveRouteImport } from './routes/_app.improve'
-import { Route as AppGrowthRouteImport } from './routes/_app.growth'
-import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as AppCreditRouteImport } from './routes/_app.credit'
+import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
+import { Route as AppGrowthRouteImport } from './routes/_app.growth'
+import { Route as AppImproveRouteImport } from './routes/_app.improve'
+import { Route as AppInvestmentRouteImport } from './routes/_app.investment'
+import { Route as AppProfileRouteImport } from './routes/_app.profile'
+import { Route as AppRiskRouteImport } from './routes/_app.risk'
 
-const DemoRoute = DemoRouteImport.update({
-  id: '/demo',
-  path: '/demo',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRiskRoute = AppRiskRouteImport.update({
-  id: '/risk',
-  path: '/risk',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppProfileRoute = AppProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppInvestmentRoute = AppInvestmentRouteImport.update({
-  id: '/investment',
-  path: '/investment',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppImproveRoute = AppImproveRouteImport.update({
-  id: '/improve',
-  path: '/improve',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppGrowthRoute = AppGrowthRouteImport.update({
-  id: '/growth',
-  path: '/growth',
+const AppCreditRoute = AppCreditRouteImport.update({
+  id: '/credit',
+  path: '/credit',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDashboardRoute = AppDashboardRouteImport.update({
@@ -64,9 +44,29 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
-const AppCreditRoute = AppCreditRouteImport.update({
-  id: '/credit',
-  path: '/credit',
+const AppGrowthRoute = AppGrowthRouteImport.update({
+  id: '/growth',
+  path: '/growth',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppImproveRoute = AppImproveRouteImport.update({
+  id: '/improve',
+  path: '/improve',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppInvestmentRoute = AppInvestmentRouteImport.update({
+  id: '/investment',
+  path: '/investment',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRiskRoute = AppRiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
   getParentRoute: () => AppRoute,
 } as any)
 
@@ -150,11 +150,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/demo': {
-      id: '/demo'
-      path: '/demo'
-      fullPath: '/demo'
-      preLoaderRoute: typeof DemoRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app': {
@@ -164,46 +164,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/risk': {
-      id: '/_app/risk'
-      path: '/risk'
-      fullPath: '/risk'
-      preLoaderRoute: typeof AppRiskRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/profile': {
-      id: '/_app/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof AppProfileRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/investment': {
-      id: '/_app/investment'
-      path: '/investment'
-      fullPath: '/investment'
-      preLoaderRoute: typeof AppInvestmentRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/improve': {
-      id: '/_app/improve'
-      path: '/improve'
-      fullPath: '/improve'
-      preLoaderRoute: typeof AppImproveRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/growth': {
-      id: '/_app/growth'
-      path: '/growth'
-      fullPath: '/growth'
-      preLoaderRoute: typeof AppGrowthRouteImport
+    '/_app/credit': {
+      id: '/_app/credit'
+      path: '/credit'
+      fullPath: '/credit'
+      preLoaderRoute: typeof AppCreditRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/dashboard': {
@@ -213,11 +185,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/credit': {
-      id: '/_app/credit'
-      path: '/credit'
-      fullPath: '/credit'
-      preLoaderRoute: typeof AppCreditRouteImport
+    '/_app/growth': {
+      id: '/_app/growth'
+      path: '/growth'
+      fullPath: '/growth'
+      preLoaderRoute: typeof AppGrowthRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/improve': {
+      id: '/_app/improve'
+      path: '/improve'
+      fullPath: '/improve'
+      preLoaderRoute: typeof AppImproveRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/investment': {
+      id: '/_app/investment'
+      path: '/investment'
+      fullPath: '/investment'
+      preLoaderRoute: typeof AppInvestmentRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/profile': {
+      id: '/_app/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/risk': {
+      id: '/_app/risk'
+      path: '/risk'
+      fullPath: '/risk'
+      preLoaderRoute: typeof AppRiskRouteImport
       parentRoute: typeof AppRoute
     }
   }
@@ -253,3 +253,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
